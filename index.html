@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>中国四季标志性水果地图</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff0c9;color:#52677a;font:15px 'PingFang SC','Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC',sans-serif;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;--tone:#fff0c9;isolation:isolate}
+body:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--tone);transition:background .75s}
+.haze{pointer-events:none;position:absolute;inset:0;background:url(landscape.png) center/cover;opacity:0;transition:opacity .78s;mask-image:linear-gradient(#0002,#0009 35%,#000 80%,#0004);z-index:-1}
+header,footer{text-align:center;position:relative;z-index:2}header{padding:clamp(15px,3vh,38px) 0 5px}h1{display:inline-flex;align-items:center;font-family:SimSun,"宋体","Songti SC","STSong","Noto Serif CJK SC",serif;color:#97724d;letter-spacing:.11em;font-size:clamp(16px,4.4vw,20px);font-weight:400;margin:0;text-shadow:0 1px white}
+#stats{margin:8px 0 0;font-size:12px;letter-spacing:.1em;color:#907453}
+main{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;cursor:grab}main:active{cursor:grabbing}
+#world{position:absolute;transform-origin:0 0;inset:0 auto auto 0}svg{width:100%;height:100%;overflow:visible;position:absolute;pointer-events:none}
+button{cursor:pointer;color:inherit;border:0;background:#ffffff75;padding:9px 15px;border-radius:24px;font:inherit;transition:background .35s,color .35s;white-space:nowrap}
+button:hover{background:#edf7fd}button.active{background:#bcdaf0;color:#465e71;box-shadow:inset 0 0 0 1px #6084a245,0 2px 8px #74658f13}
+#tools{position:absolute;right:14px;bottom:12px;display:grid;gap:4px}#tools button,.close{width:36px;height:36px;padding:0;font:20px sans-serif;box-shadow:0 2px 8px #57432814}
+.pin{position:absolute;transform:translate(-50%,-50%);padding:0;width:26px;height:26px;background:none!important;display:grid;place-items:center}
+.pin:before{content:"";width:5px;height:5px;border-radius:50%;background:#80749391;box-shadow:0 0 0 1px #fff9;position:absolute}
+.pin img{width:100%;height:100%;object-fit:contain;position:absolute;bottom:38%;filter:drop-shadow(0 2px 2px #44351844);transform-origin:50% 90%;animation:grow .58s ease-out}
+.pin small{position:absolute;top:-32%;right:-4%;background:#fffaf3ec;color:#685b78;box-shadow:0 1px 4px #54436233;font:10px/13px sans-serif;padding:0 3px;border-radius:12px}
+.pin:hover,.pin:focus{z-index:3}.pin:hover:after,.pin:focus-visible:after{content:attr(aria-label);position:absolute;bottom:115%;font-size:14px;background:#fffbef;padding:5px 9px;border-radius:6px}
+@keyframes grow{from{transform:scale(.06);opacity:0}65%{transform:scale(.91);opacity:.92}to{transform:scale(1)}}
+footer{padding:4px 0 max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#faf6ff55)}
+#options,nav,#actions{display:flex;gap:6px;align-items:center;justify-content:safe center}
+#options{overflow:auto;scrollbar-width:none;padding:6px 12px}#options button{font-size:13px;padding:8px clamp(8px,1vw,13px);position:relative}
+.done:after{content:"";position:absolute;bottom:2px;left:48%;background:#8b7ca6;width:4px;height:4px;border-radius:50%}
+#actions{margin:5px auto 13px;font-size:13px}#actions button:first-child:not(.active){background:#ffffffae;box-shadow:inset 0 0 0 1px #ab9abc55}
+nav{width:fit-content;margin:auto;border-radius:40px;padding:5px;background:#ffffff6e;box-shadow:0 4px 22px #69472c12;border:1px solid #fff9}
+nav button{font-size:15px;letter-spacing:.08em;padding:10px clamp(14px,4vw,30px);background:transparent}
+dialog{color:inherit;width:min(400px,95vw);max-height:80dvh;border:0;background:#fffaf0;padding:0 20px 20px;border-radius:20px;box-shadow:0 10px 50px #43372933}
+dialog::backdrop{background:#433c5830}#bar{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:inherit;z-index:4}h2{font-size:21px}
+#content>button.item{display:flex;width:100%;align-items:center;gap:15px;text-align:left;border-bottom:1px solid #85663423;border-radius:0;white-space:normal}
+.item img{width:52px;height:52px;object-fit:contain}#pic{width:100%;height:210px;object-fit:contain;background:#f1eadc;border-radius:12px}
+p{line-height:1.65;margin:9px 0}strong{color:#77658c}#content{overflow-wrap:anywhere}
+@media(min-width:800px){dialog{margin:auto 3vw auto auto}}
+@media(max-width:600px){dialog{margin:auto auto 0;width:100%;max-width:100%;border-radius:24px 24px 0 0}nav button{font-size:14px}#actions button{padding:9px 11px}#tools{right:9px}}
+@media(max-height:520px){header{padding:4px}h1{font-size:18px}#stats{display:inline;font-size:12px}footer{padding:0}#actions{margin:0}nav button,#options button,#actions button{padding:4px 12px;font-size:14px}}
+
+.wash{opacity:0;transition:opacity .78s ease}
+.leaving{pointer-events:none}
+.pin img{pointer-events:none}.pin small{pointer-events:none}
+dialog{width:min(440px,96vw);max-height:88dvh;background:#fdfbff;scrollbar-width:thin}
+dialog[open]{animation:enter .36s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.stage{overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;border-radius:16px;background:radial-gradient(#fff,var(--tone))}
+.stage:active{cursor:grabbing}.track{display:flex;height:clamp(160px,26dvh,276px)}
+.track img{min-width:100%;width:100%;object-fit:contain;pointer-events:none}
+.track img:first-child{padding:8px}
+.pager{display:flex;align-items:center;justify-content:space-between;color:#655e73;font-size:14px}
+.pager button{font:24px/1 serif;padding:6px 14px}
+button:disabled{opacity:.32;cursor:default}
+h3{margin:18px 0 10px;font-size:19px;border-top:1px solid #73593a23;padding-top:14px}
+.compare{padding:10px;background:#f1eef6;border-radius:14px;font-size:15px;line-height:1.55}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair>div{padding:0 5px}.pair>div+div{border-left:1px solid #dcd6e7;padding-left:10px}
+select{min-width:0;width:100%;padding:9px 4px;font:inherit;color:#605675;border:1px solid #d6cfe1;background:#fffefb;border-radius:8px}
+h4{margin:12px 0 6px;padding:3px 0;background:#fdfbffaa;text-align:center;color:#726081;font-size:14px}
+.memory{font-weight:bold}.note{font-size:14px;color:#746953}
+#actions:empty{margin:0 0 8px}
+@media(max-width:600px){dialog{width:100%}#options{gap:4px}#options button{padding:9px 7px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+.sprout{position:absolute;pointer-events:none;object-fit:contain;transform-origin:bottom;animation:bloom .8s both;z-index:3}
+@keyframes bloom{0%{opacity:0;transform:translate(-50%,-100%) scale(.15)}60%{opacity:1;transform:translate(-50%,-115%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-135%) scale(.92)}}
+@media(min-width:860px) and (max-width:1120px){#options button{font-size:14px;padding:9px 5px}#options{gap:3px}}
+@media(max-width:380px){nav button{padding:10px 10px}#actions button{padding:9px 8px}#options button{font-size:14px}h1{letter-spacing:.06em}}
+.stage{position:relative}.sourceTag{position:absolute;left:10px;top:10px;pointer-events:none;background:#5c546cbc;color:white;font:12px sans-serif;border-radius:8px;padding:4px 8px}
+h2,h3,h4,strong,.memory{font-weight:500}
+h2{font-size:18px}h3{font-size:16px}
+#stats{display:flex;align-items:center;justify-content:center;gap:12px}
+#stats:before,#stats:after{content:"";height:1px;width:36px;background:linear-gradient(90deg,transparent,#ac895465)}
+#stats:after{transform:scaleX(-1)}
+
+#tools button{background:#fff9;color:#766e88}
+button:focus-visible{outline:2px solid #9889b0;outline-offset:2px}
+@media(max-height:520px){#stats{display:inline-flex;margin:0 0 0 8px}#stats:before,#stats:after{display:none}}
+
+header{padding:14px 0 0;pointer-events:none}
+main{position:absolute;inset:12px 0 89px;overflow:hidden}
+body{overflow:hidden}
+footer{position:absolute;bottom:0;width:100%;padding:0 0 max(8px,env(safe-area-inset-bottom));pointer-events:none;background:none}
+footer button,nav,#options{pointer-events:auto}
+#options{padding:3px 10px}
+#actions{margin:3px auto 6px}
+nav{padding:3px}
+nav button{padding-block:8px}
+#tools{bottom:8px}
+.pin:has(img):before{display:none}
+.pin img{bottom:0;filter:saturate(.68) contrast(.91) brightness(1.04);opacity:.93;transition:filter .32s,scale .32s}
+.pin:hover img,.pin:focus-visible img{scale:1.13;opacity:1;filter:saturate(.88)}
+.pin i{height:1px;background:#71617d55;position:absolute;left:50%;top:50%;transform-origin:left center;pointer-events:none}
+.pin i:after{content:'';width:3px;height:3px;background:#776488aa;border-radius:50%;position:absolute;right:-1.5px;top:-1px}
+.pin:hover i,.pin:focus-visible i{background:#604573}
+.pin:hover i:after,.pin:focus-visible i:after{box-shadow:0 0 0 3px #fff9;background:#655478}
+@media(max-width:600px){main{inset:25px 0 100px}#tools{bottom:8px}#tools button{width:32px;height:32px}}
+@media(max-height:520px){header{padding:2px}main{inset:0 0 63px}nav button,#actions button,#options button{padding-block:3px}#actions{margin:1px auto}#tools{bottom:8px}}
+.pin:has(img){border-radius:50%}.pin img{transform-origin:center}.pin.leaving{pointer-events:none}
+body:after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;opacity:0;transition:opacity .78s;
+background:radial-gradient(ellipse at 50% 0%,#ffdf84ad,transparent 50%),radial-gradient(ellipse at 96% 67%,#91c3efaa,transparent 49%),linear-gradient(175deg,#fbeab8 3%,#f9e6b3 21%,#fff4dd 34%,#e0eadc 48%,#b8d9f4 69%,#95bfe8 100%)}
+body.atlas:after{opacity:1}
+header h1{padding:6px 16px;background:linear-gradient(#fff9e740,transparent);border-radius:26px;border-top:1px solid #fff9;font-weight:400;text-shadow:0 1px 2px #fff8}
+#stats{margin-top:3px;font-family:SimSun,"宋体","Songti SC",serif;font-size:13px}
+.atlas footer{background:none}.atlas nav{background:#ffffff5c}
+.atlas button.active{background:#a5c8e3bb;color:#415869}
+.atlas .done:after{background:#658eaa}
+@media(max-height:520px){header h1{padding:1px 6px;font-size:16px}}
+
+/* Only the sky behind the SVG changes. Each wash fades independently. */
+.sky{position:absolute;inset:0;z-index:-2;pointer-events:none;opacity:0;transition:opacity .78s ease}
+.sky-spring{background:linear-gradient(158deg,#f9e5eb,#f5e9f1 46%,#eae4f6)}
+.sky-summer{background:linear-gradient(151deg,#e0f1e8,#eaf3df 48%,#faf7d8)}
+.sky-autumn{background:linear-gradient(163deg,#fcf3d9,#f9eac6 50%,#f9dfc8)}
+.sky-winter{background:linear-gradient(157deg,#f4f5f7,#e5f0fa 48%,#daeff3)}
+.weather{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;top:42px;height:calc(100% - 42px);contain:strict}
+
+.reference{font-size:13px;color:#736657;line-height:1.6}
+.reference a{color:#506e86;text-underline-offset:3px}
+@media(max-width:410px){#actions{gap:3px;font-size:12px}#actions button{padding:8px 7px}}
+</style></head><body>
+<header><h1>中国四季标志性水果地图</h1><div id="stats" aria-live="polite"></div></header>
+<main><div id="world"></div><div id="tools"><button aria-label="放大">＋</button><button aria-label="缩小">−</button><button aria-label="复位">⌖</button></div></main>
+<footer><div id="options"></div><div id="actions"></div><nav><button>结果</button><button>四季流转</button><button>同源异果</button></nav></footer>
+<dialog><div id="bar"><h2></h2><button class="close" aria-label="关闭">×</button></div><div id="content"></div></dialog>
+<script src="data.js"></script><script src="app.js"></script></body></html>
+
